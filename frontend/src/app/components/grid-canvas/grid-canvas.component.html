@@ -1,0 +1,99 @@
+<div class="grid-canvas-wrapper">
+  <!-- 设备信息显示（可选，用于调试） -->
+  <!--
+  <div class="device-info" *ngIf="deviceInfo">
+    <p>设备类型: {{ deviceInfo.type }}</p>
+    <p>操作系统: {{ deviceInfo.os }}</p>
+    <p>网格大小: {{ gridSize }}x{{ gridSize }}</p>
+    <p>触摸设备: {{ isTouchDevice ? '是' : '否' }}</p>
+  </div>
+  -->
+
+  <!-- 控制面板 -->
+  <div class="control-panel">
+    <div class="color-picker">
+      <button 
+        class="color-btn" 
+        [style.background-color]="'#3498db'"
+        (click)="changeColor('#3498db')"
+        [class.active]="currentColor === '#3498db'">
+      </button>
+      <button 
+        class="color-btn" 
+        [style.background-color]="'#e74c3c'"
+        (click)="changeColor('#e74c3c')"
+        [class.active]="currentColor === '#e74c3c'">
+      </button>
+      <button 
+        class="color-btn" 
+        [style.background-color]="'#2ecc71'"
+        (click)="changeColor('#2ecc71')"
+        [class.active]="currentColor === '#2ecc71'">
+      </button>
+      <button 
+        class="color-btn" 
+        [style.background-color]="'#f39c12'"
+        (click)="changeColor('#f39c12')"
+        [class.active]="currentColor === '#f39c12'">
+      </button>
+      <button 
+        class="color-btn" 
+        [style.background-color]="'#9b59b6'"
+        (click)="changeColor('#9b59b6')"
+        [class.active]="currentColor === '#9b59b6'">
+      </button>
+    </div>
+    <div class="button-group">
+      <button class="action-btn generate-btn" (click)="generateNewPattern()">产生新图</button>
+      <button class="action-btn clear-btn" (click)="clearCanvas()">清空画布</button>
+      <button class="action-btn check-btn" (click)="checkAnswer()">确认答案</button>
+    </div>
+  </div>
+
+  <!-- 参考图案画布 -->
+  <div class="canvas-section">
+    <h3 class="canvas-title">参考图案</h3>
+    <div class="canvas-container reference-canvas" [ngStyle]="getCanvasContainerStyle()">
+      <div class="grid">
+        <div class="grid-row" *ngFor="let row of referenceCells">
+          <div 
+            class="grid-cell" 
+            *ngFor="let cell of row"
+            [ngStyle]="getCellStyle(cell)"
+            [attr.data-row]="cell.row"
+            [attr.data-col]="cell.col">
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 用户填色画布 -->
+  <div class="canvas-section">
+    <h3 class="canvas-title">你的答案</h3>
+    <div class="canvas-container user-canvas" [ngStyle]="getCanvasContainerStyle()">
+      <div class="grid">
+        <div class="grid-row" *ngFor="let row of cells">
+          <div 
+            class="grid-cell" 
+            *ngFor="let cell of row"
+            [ngStyle]="getCellStyle(cell)"
+            (click)="onCellClick(cell)"
+            [attr.data-row]="cell.row"
+            [attr.data-col]="cell.col">
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 成功提示 -->
+  <div class="success-message" *ngIf="showSuccessMessage">
+    <div class="success-content">
+      <div class="success-icon">🎉</div>
+      <h2>恭喜答对！</h2>
+      <p>你成功复制了图案！</p>
+    </div>
+  </div>
+</div>
+

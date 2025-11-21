@@ -1,0 +1,331 @@
+.grid-canvas-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  padding: 20px;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+
+/* 设备信息 */
+.device-info {
+  background: rgba(255, 255, 255, 0.9);
+  padding: 15px 20px;
+  border-radius: 10px;
+  margin-bottom: 20px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.device-info p {
+  margin: 5px 0;
+  font-size: 14px;
+  color: #333;
+}
+
+/* 控制面板 */
+.control-panel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.color-picker {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.color-btn {
+  width: 50px;
+  height: 50px;
+  border: 3px solid white;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.color-btn:hover {
+  transform: scale(1.1);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+}
+
+.color-btn.active {
+  border-width: 4px;
+  transform: scale(1.15);
+  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.5);
+}
+
+.button-group {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.action-btn {
+  padding: 12px 24px;
+  border: none;
+  border-radius: 25px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.action-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+}
+
+.action-btn:active {
+  transform: translateY(0);
+}
+
+.generate-btn {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+}
+
+.clear-btn {
+  background: white;
+  color: #667eea;
+}
+
+.check-btn {
+  background: linear-gradient(135deg, #2ecc71 0%, #27ae60 100%);
+  color: white;
+}
+
+/* 画布区域 */
+.canvas-section {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.canvas-title {
+  color: white;
+  font-size: 18px;
+  font-weight: 600;
+  margin-bottom: 10px;
+  text-align: center;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+/* 画布容器 */
+.canvas-container {
+  background: white;
+  border-radius: 10px;
+  padding: 10px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+  aspect-ratio: 1 / 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.reference-canvas {
+  border: 3px solid #f39c12;
+}
+
+.user-canvas {
+  border: 3px solid #3498db;
+}
+
+/* 网格 */
+.grid {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  border: 2px solid #333;
+}
+
+.grid-row {
+  display: flex;
+  flex: 1;
+}
+
+.grid-cell {
+  flex: 1;
+  border: 1px solid #ccc;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  position: relative;
+}
+
+.grid-cell:hover {
+  opacity: 0.8;
+  box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.1);
+}
+
+.grid-cell:active {
+  transform: scale(0.95);
+}
+
+/* 响应式设计 */
+@media (max-width: 767px) {
+  .grid-canvas-wrapper {
+    padding: 10px;
+  }
+
+  .device-info {
+    padding: 10px 15px;
+    font-size: 12px;
+  }
+
+  .color-btn {
+    width: 40px;
+    height: 40px;
+  }
+
+  .clear-btn {
+    padding: 10px 20px;
+    font-size: 14px;
+  }
+
+  .canvas-container {
+    padding: 5px;
+  }
+
+  .grid-cell {
+    border-width: 0.5px;
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1023px) {
+  .control-panel {
+    flex-direction: row;
+    justify-content: center;
+  }
+}
+
+@media (min-width: 1024px) {
+  .control-panel {
+    flex-direction: row;
+    justify-content: center;
+    gap: 30px;
+  }
+
+  .color-picker {
+    gap: 15px;
+  }
+}
+
+/* 成功提示 */
+.success-message {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.8);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+  animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.success-content {
+  background: white;
+  padding: 40px 60px;
+  border-radius: 20px;
+  text-align: center;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+  animation: scaleIn 0.3s ease;
+}
+
+@keyframes scaleIn {
+  from {
+    transform: scale(0.8);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+.success-icon {
+  font-size: 80px;
+  margin-bottom: 20px;
+  animation: bounce 0.6s ease;
+}
+
+@keyframes bounce {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-20px);
+  }
+}
+
+.success-content h2 {
+  color: #2ecc71;
+  font-size: 32px;
+  margin-bottom: 10px;
+}
+
+.success-content p {
+  color: #666;
+  font-size: 18px;
+}
+
+/* 触摸设备优化 */
+@media (hover: none) and (pointer: coarse) {
+  .grid-cell {
+    /* 为触摸设备增加点击区域 */
+    min-width: 30px;
+    min-height: 30px;
+  }
+
+  .grid-cell:active {
+    background-color: rgba(0, 0, 0, 0.1);
+  }
+}
+
+/* 移动端按钮调整 */
+@media (max-width: 767px) {
+  .action-btn {
+    padding: 10px 18px;
+    font-size: 14px;
+  }
+
+  .canvas-title {
+    font-size: 16px;
+  }
+
+  .success-content {
+    padding: 30px 40px;
+  }
+
+  .success-icon {
+    font-size: 60px;
+  }
+
+  .success-content h2 {
+    font-size: 24px;
+  }
+
+  .success-content p {
+    font-size: 16px;
+  }
+}
+

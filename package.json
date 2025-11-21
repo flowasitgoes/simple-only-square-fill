@@ -1,0 +1,23 @@
+{
+  "name": "square-fill-game",
+  "version": "1.0.0",
+  "description": "响应式正方形填色游戏",
+  "scripts": {
+    "install:backend": "cd backend && npm install",
+    "install:frontend": "cd frontend && npm install",
+    "install:all": "npm run install:backend && npm run install:frontend",
+    "dev:backend": "cd backend && npm run dev",
+    "dev:frontend": "cd frontend && npm start",
+    "dev": "concurrently \"npm run dev:backend\" \"npm run dev:frontend\"",
+    "build": "cd frontend && npm run build",
+    "start": "cd backend && npm start",
+    "postinstall": "echo '✅ 依赖安装完成！运行 npm run dev 启动应用 (前端:4242 后端:3333)'"
+  },
+  "keywords": ["game", "grid", "angular", "nodejs"],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  }
+}
+
